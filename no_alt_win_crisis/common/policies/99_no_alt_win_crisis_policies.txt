@@ -799,7 +799,10 @@ diplomatic_stance = {
 		icon = "GFX_diplomatic_stance_recompiling"
 
 		potential = {
-			is_machine_empire = yes
+			OR = {
+				is_machine_empire = yes
+				has_valid_civic = civic_machine_terminator
+			}
 		}
 
 		valid = {
@@ -1640,10 +1643,14 @@ war_philosophy = {
 		}
 
 		valid = {
-			NOR = {
-				is_pacifist = yes
-				has_valid_civic = "civic_inwards_perfection"
-				has_civic = "civic_crusader_spirit"
+			OR = {
+				NOR = {
+					is_pacifist = yes
+					has_valid_civic = "civic_inwards_perfection"
+					has_civic = "civic_crusader_spirit"
+				}
+				has_valid_civic = "civic_fanatic_purifiers"
+				has_valid_civic = "civic_machine_terminator"
 			}
 		}
 
@@ -1702,6 +1709,7 @@ war_philosophy = {
 			NOR = {
 				is_fanatic_pacifist = yes
 				has_valid_civic = "civic_fanatic_purifiers"
+				has_valid_civic = "civic_machine_terminator"
 			}
 		}
 
@@ -1835,7 +1843,12 @@ orbital_bombardment = {
 		modifier = {}
 
 		valid = {
-			is_pacifist = no
+			OR = {
+				is_pacifist = no
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+				has_valid_civic = civic_scorched_earth
+			}
 		}
 		ai_weight = {
 			modifier = {
@@ -2070,6 +2083,7 @@ interference = {
 				}
 				has_valid_civic = "civic_fanatic_purifiers"
 				has_valid_civic = "civic_hive_devouring_swarm"
+				has_valid_civic = "civic_machine_terminator"
 			}
 		}
 
@@ -2120,10 +2134,15 @@ interference = {
 				fail_text = is_not_a_signatory_vassal_fail
 				NOT = { any_agreement = { agreement_preset = preset_signatory } }
 			}
-			NOR = {
-				is_pacifist = yes
-				is_xenophile = yes
-				has_valid_civic = civic_machine_exploration_protocol
+			OR = {
+				NOR = {
+					is_pacifist = yes
+					is_xenophile = yes
+					has_valid_civic = civic_machine_exploration_protocol
+				}
+				has_valid_civic = "civic_fanatic_purifiers"
+				has_valid_civic = "civic_hive_devouring_swarm"
+				has_valid_civic = "civic_machine_terminator"
 			}
 		}
 		on_enabled = {
@@ -2252,7 +2271,10 @@ pre_sapients = {
 		}
 
 		valid = {
-			is_xenophile = no
+			OR = {
+				is_xenophile = no
+				has_valid_civic = civic_fanatic_purifiers
+			}
 		}
 
 		policy_flags = {
@@ -2275,9 +2297,13 @@ pre_sapients = {
 		pre_sapient_purge = purge_normal
 
 		valid = {
-			NOR = {
-				is_xenophile = yes
-				is_guided_sapience_empire = yes
+			OR = {
+				NOR = {
+					is_xenophile = yes
+					is_guided_sapience_empire = yes
+				}
+				has_valid_civic = civic_machine_terminator
+				has_valid_civic = civic_fanatic_purifiers
 			}
 		}
 
@@ -2329,8 +2355,9 @@ disconnected_drones = {
 		name = "disconnected_drones_sustain"
 
 		potential = {
-			NOT = {
+			NOR = {
 				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
 			}
 		}
 
@@ -2374,7 +2401,11 @@ disconnected_drones = {
 		name = "disconnected_drones_purge"
 
 		valid = {
-			is_xenophile = no
+			OR = {
+				is_xenophile = no
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
 		}
 
 		on_enabled = {
@@ -2433,7 +2464,11 @@ refugees = {
 		name = "refugees_not_allowed"
 
 		valid = {
-			is_xenophile = no
+			OR = {
+				is_xenophile = no
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
 		}
 
 		policy_flags = {
@@ -2454,8 +2489,10 @@ refugees = {
 		}
 
 		valid = {
-			NOT = {
+			NOR = {
 				is_hive_empire = yes
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
 			}
 		}
 
@@ -2472,7 +2509,11 @@ refugees = {
 		}
 
 		valid = {
-			is_xenophobe = no
+			NOR = {
+				is_xenophobe = yes
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_machine_terminator
+			}
 		}
 
 		ai_weight = {
@@ -2502,6 +2543,7 @@ purge = {
 			NOR = {
 				has_valid_civic = "civic_fanatic_purifiers"
 				has_valid_civic = "civic_scorched_earth"
+				has_valid_civic = "civic_machine_terminator"
 				has_origin = origin_nomadic_purger
 			}
 		}
@@ -2617,6 +2659,9 @@ purge = {
 			OR = {
 				has_ethic = ethic_gestalt_consciousness
 				is_xenophobe = yes
+				has_valid_civic = "civic_fanatic_purifiers"
+				has_valid_civic = "civic_scorched_earth"
+				has_valid_civic = "civic_machine_terminator"
 				has_crisis_perk = menp_undertaker	# Unlocked with Crisis Level 1
 				AND = {
 					custom_tooltip = {
