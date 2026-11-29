@@ -2742,6 +2742,7 @@ country_event = {
 							count > 500
 						}
 					}
+					save_event_target_as = transference_target_colony
 					owner = {
 						export_trigger_value_to_variable = {
 							trigger = num_districts
@@ -2752,24 +2753,60 @@ country_event = {
 						}
 						multiply_variable = { which = num_transference_jobs_var value = 150 }
 						ceiling_variable = num_transference_jobs_var
-						while = {
-							count = num_transference_jobs_var
-							random_owned_planet = {
-								limit = {
-									count_owned_pop_amount = {
-										limit = { pop_group_has_trait = trait_wilderness }
-										count > 1
-									}
+						if = {
+							limit = {
+								count_owned_pop_amount = {
+									limit = { pop_group_has_trait = trait_wilderness }
+									count > num_transference_jobs_var
 								}
-								random_owned_pop_group = {
+							}
+							while = {
+								count = num_transference_jobs_var
+								if = {
 									limit = {
-										has_trait = trait_wilderness
+										any_owned_planet = {
+											count_owned_pop_amount = {
+												limit = { pop_group_has_trait = trait_wilderness }
+												count > 1
+											}
+										}
 									}
-									kill_pop_group = {
-										pop_group = this
-										amount = 1
+									random_owned_planet = {
+										limit = {
+											count_owned_pop_amount = {
+												limit = { pop_group_has_trait = trait_wilderness }
+												count > 1
+											}
+										}
+										random_owned_pop_group = {
+											limit = {
+												has_trait = trait_wilderness
+											}
+											kill_pop_group = {
+												pop_group = this
+												amount = 1
+											}
+										}
 									}
 								}
+							}
+							create_message = {
+								type = MESSAGE_POPS_TRANSFERRED
+								localization =  MESSAGE_POPS_TRANSFERRED_DESC
+								days = @toast_message_days
+								target = event_target:transference_target_colony
+								variable = {
+									type = variable
+									varname = num_transference_jobs_var
+									localization = VALUE
+									scope = capital_scope
+								}
+							}
+						}
+						else = {
+							set_variable = {
+								which = num_transference_jobs_var
+								value = 0
 							}
 						}
 					}
