@@ -6,10 +6,17 @@ civic_fanatic_purifiers = {
 	}
 	possible = {
 		ethics = {
-			value = ethic_fanatic_xenophobe
 			OR = {
+				text = civic_tooltip_fan_xenophobe
+				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
+			}
+			OR = {
+				text = civic_tooltip_militarist_or_spiritualist
 				value = ethic_militarist
 				value = ethic_spiritualist
+				# For absolute compatibility
+				value = ethic_absolute_xenophobe
 			}
 		}
 		civics = {
@@ -66,6 +73,7 @@ civic_fanatic_purifiers = {
 		country_naval_cap_mult = 0.33
 		add_attunement_the_eater_of_worlds = @civic_attunement1
 		the_cradle_of_souls_attunement_mult = -0.25
+		planet_purge_jobs_unity_produces_add = 1
 	}
 
 	swap_type = {
@@ -99,11 +107,13 @@ civic_scorched_earth = {
 				text = civic_tooltip_xenophobe
 				value = ethic_xenophobe
 				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
 			}
 			NOR = {
 				text = civic_tooltip_not_pacifist
 				value = ethic_pacifist
 				value = ethic_fanatic_pacifist
+				value = ethic_absolute_pacifist
 			}
 		}
 		civics = {
@@ -117,6 +127,7 @@ civic_scorched_earth = {
 				value = civic_secret_societies
 				value = civic_diplomatic_corps
 				value = civic_memorialist
+				value = civic_void_reavers
 			}
 			NOR = {
 				text = civic_tooltip_not_guardian
@@ -173,5 +184,4 @@ civic_scorched_earth = {
 	added_climate_labels = { TYPE_HEADER_04 }
 	removed_planet_types = { pc_arctic pc_alpine pc_tundra }
 	added_planet_types = { pc_volcanic }
-
 }

@@ -50,6 +50,7 @@ civic_hive_devouring_swarm = {
 		country_naval_cap_mult = 0.33
 		add_attunement_the_eater_of_worlds = @civic_attunement1
 		the_cradle_of_souls_attunement_mult = -0.25
+		planet_purge_jobs_society_research_produces_add = 1
 	}
 
 	swap_type = {
