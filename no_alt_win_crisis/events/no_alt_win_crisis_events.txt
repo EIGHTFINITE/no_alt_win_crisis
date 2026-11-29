@@ -342,9 +342,14 @@ country_event = {
 							is_same_species = root.species
 						}
 					}
-					has_federation = yes
 				}
-				leave_alliance = { override_requirements = yes }
+				if = {
+					limit = {
+						has_federation = yes
+					}
+					leave_alliance = { override_requirements = yes }
+				}
+				set_subject_of = { who = none }
 			}
 			if = {
 				limit = {
@@ -370,45 +375,153 @@ country_event = {
 			random_playable_country = {
 				limit = { is_galactic_custodian = yes }
 				save_event_target_as = community_war_leader
-				declare_war = {
-					target = event_target:new_crisis
-					name = {
-						key = "NAME_Declared_Crisis_War"
-						variable_string = "[This.MainDefender.GetAdj]"
-					}
-					attacker_war_goal = "wg_declared_crisis"
+			}
+		}
+		else_if = {
+			limit = { has_galactic_emperor = yes }
+			galactic_emperor = {
+				save_event_target_as = community_war_leader
+			}
+		}
+		else_if = {
+			limit = {
+				any_playable_country = {
+					is_galactic_community_formed = yes
+					is_galactic_community_member = yes
+					NOT = { is_in_federation_with = event_target:new_crisis }
 				}
 			}
-			every_playable_country = {
+			random_playable_country = {
 				limit = {
-					is_galactic_custodian = no
 					is_galactic_community_member = yes
+					NOT = { is_in_federation_with = event_target:new_crisis }
 				}
-				join_war = event_target:community_war_leader
+				save_event_target_as = community_war_leader
 			}
 		}
 		else = {
 			random_playable_country = {
 				limit = {
-					is_galactic_community_member = yes
-					galactic_community_rank = 1
+					NOT = { is_in_federation_with = event_target:new_crisis }
 				}
 				save_event_target_as = community_war_leader
-				declare_war = {
-					target = event_target:new_crisis
-					name = {
-						key = "NAME_Declared_Crisis_War"
-						variable_string = "[This.MainDefender.GetAdj]"
+			}
+		}
+		every_playable_country = {
+			limit = {
+				NOR = {
+					has_country_flag = declared_crisis
+					is_in_federation_with = event_target:new_crisis
+					is_homicidal = yes
+					AND = {
+						is_galactic_community_member = no
+						species = {
+							is_same_species = root.species
+						}
 					}
-					attacker_war_goal = "wg_declared_crisis"
 				}
-				every_playable_country = {
-					limit = {
-						is_galactic_community_member = yes
-						NOT = { is_same_value = event_target:community_war_leader }
+			}
+			every_war = {
+				limit = {
+					OR = {
+						any_war_participant = {
+							OR = {
+								is_same_value = event_target:new_crisis
+								is_in_federation_with = event_target:new_crisis
+							}
+						}
+						AND = {
+							any_attacker = { is_same_value = prevprev }
+							any_defender = {
+								NOR = {
+									has_country_flag = declared_crisis
+									is_in_federation_with = event_target:new_crisis
+									is_homicidal = yes
+									AND = {
+										is_galactic_community_member = no
+										species = {
+											is_same_species = root.species
+										}
+									}
+								}
+							}
+						}
+						AND = {
+							any_defender = { is_same_value = prevprev }
+							any_attacker = {
+								NOR = {
+									has_country_flag = declared_crisis
+									is_in_federation_with = event_target:new_crisis
+									is_homicidal = yes
+									AND = {
+										is_galactic_community_member = no
+										species = {
+											is_same_species = root.species
+										}
+									}
+								}
+							}
+						}
 					}
-					join_war = event_target:community_war_leader
 				}
+				remove_war_participant = prev
+			}
+		}
+		# community opens internal borders and ceases pre-existing wars with the Crisis
+		every_playable_country = {
+			limit = {
+				is_galactic_community_member = yes
+				NOR = {
+					has_country_flag = declared_crisis
+					is_in_federation_with = event_target:new_crisis
+					is_homicidal = yes
+				}
+			}
+			every_playable_country = {
+				limit = {
+					is_galactic_community_member = yes
+					NOR = {
+						is_same_value = prev
+						has_country_flag = declared_crisis
+						is_in_federation_with = event_target:new_crisis
+						is_homicidal = yes
+					}
+				}
+				set_closed_borders = {
+					who = prev
+					status = no
+				}
+			}
+		}
+		event_target:community_war_leader = {
+			declare_war = {
+				target = event_target:new_crisis
+				name = {
+					key = "NAME_Declared_Crisis_War"
+					variable_string = "[This.MainDefender.GetAdj]"
+				}
+				attacker_war_goal = "wg_declared_crisis"
+				effect = { save_event_target_as = crisis_war }
+			}
+		}
+		every_playable_country = {
+			limit = {
+				NOR = {
+					is_same_value = event_target:community_war_leader
+					has_country_flag = declared_crisis
+					is_in_federation_with = event_target:new_crisis
+					is_homicidal = yes
+					AND = {
+						is_galactic_community_member = no
+						species = {
+							is_same_species = root.species
+						}
+					}
+				}
+			}
+			join_war_on_side = {
+				war = event_target:crisis_war
+				side = event_target:community_war_leader
 			}
 		}
 	}
