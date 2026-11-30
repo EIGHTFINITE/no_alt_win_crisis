@@ -14,6 +14,38 @@ country_event = {
 
 	location = capital_scope
 
+	immediate = {
+		set_variable = { which = num_replace_hive_civics value = 0 }
+		if = {
+			limit = { has_civic = civic_hive_empath }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+		if = {
+			limit = { has_civic = civic_hive_familiar_face }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+		if = {
+			limit = { has_civic = civic_hive_bodysnatcher }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+		if = {
+			limit = { has_civic = civic_hive_sovereign_guardianship }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+		if = {
+			limit = { has_civic = civic_hive_memorialist }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+		if = {
+			limit = { has_civic = civic_hive_guided_sapience }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+		if = {
+			limit = { has_civic = civic_melded_monopoly }
+			change_variable = { which = num_replace_hive_civics value = 1 }
+		}
+	}
+
 	option = {
 		trigger = {
 			is_gestalt = no
@@ -24,8 +56,13 @@ country_event = {
 			text = WILL_TURN_TO_PURIFIER
 		}
 
-		force_add_civic = civic_fanatic_purifiers
-		force_add_civic = civic_become_the_crisis
+		if = {
+			limit = {
+				NOT = { has_civic = civic_become_the_crisis }
+			}
+			force_add_civic = civic_fanatic_purifiers
+			force_add_civic = civic_become_the_crisis
+		}
 		hidden_effect = {
 			country_event = { id = no_alt_win_crisis.3 }
 			set_policy = {
@@ -70,8 +107,13 @@ country_event = {
 			text = WILL_TURN_TO_SCORCHED_EARTH
 		}
 
-		force_add_civic = civic_scorched_earth
-		force_add_civic = civic_become_the_crisis
+		if = {
+			limit = {
+				NOT = { has_civic = civic_become_the_crisis }
+			}
+			force_add_civic = civic_scorched_earth
+			force_add_civic = civic_become_the_crisis
+		}
 		hidden_effect = {
 			country_event = { id = no_alt_win_crisis.3 }
 			set_policy = {
@@ -140,14 +182,88 @@ country_event = {
 			limit = { has_civic = civic_melded_monopoly }
 			force_remove_civic = civic_melded_monopoly
 		}
-		force_add_civic = civic_hive_devouring_swarm
-		force_add_civic = civic_become_the_crisis
+		if = {
+			limit = {
+				check_variable = { which = num_replace_hive_civics value >= 1 }
+			}
+			custom_tooltip = will_replace_hive_civics
+			show_only_custom_tooltip = no
+		}
 		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					is_nomadic = no
+					country_uses_bio_ships = yes
+					NOT = { has_civic = civic_hive_aerospace_adaptation }
+				}
+				force_add_civic = civic_hive_aerospace_adaptation
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					country_uses_bio_ships = yes
+					NOT = { has_civic = civic_hive_shared_genetics }
+				}
+				force_add_civic = civic_hive_shared_genetics
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					NOT = { has_civic = civic_hive_subspace_ephapse }
+				}
+				force_add_civic = civic_hive_subspace_ephapse
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					NOT = { has_civic = civic_hive_strength_of_legions }
+				}
+				force_add_civic = civic_hive_strength_of_legions
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					NOT = { has_civic = civic_hive_cordyceptic_drones }
+				}
+				force_add_civic = civic_hive_cordyceptic_drones
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					NOT = { has_civic = civic_hive_stargazers }
+					NOT = { has_civic = civic_hive_hyperspace_specialty }
+				}
+				force_add_civic = civic_hive_hyperspace_specialty
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { which = num_replace_hive_civics value >= 1 }
+					NOT = { has_civic = civic_hive_divided_attention }
+				}
+				force_add_civic = civic_hive_divided_attention
+				change_variable = { which = num_replace_hive_civics value = -1 }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_civic = civic_become_the_crisis }
+			}
+			force_add_civic = civic_hive_devouring_swarm
+			force_add_civic = civic_become_the_crisis
+		}
+		hidden_effect = {
+			country_event = { id = no_alt_win_crisis.3 }
 			set_policy = {
 				policy = diplomatic_stance
 				option = diplo_stance_hunger
 			}
-			country_event = { id = no_alt_win_crisis.3 }
 		}
 
 		add_resource = { unity = 5000 }
@@ -186,8 +302,13 @@ country_event = {
 			text = WILL_TURN_TO_HIVE_SCORCHED_EARTH
 		}
 
-		force_add_civic = civic_hive_scorched_earth
-		force_add_civic = civic_become_the_crisis
+		if = {
+			limit = {
+				NOT = { has_civic = civic_become_the_crisis }
+			}
+			force_add_civic = civic_hive_scorched_earth
+			force_add_civic = civic_become_the_crisis
+		}
 		hidden_effect = {
 			country_event = { id = no_alt_win_crisis.3 }
 			set_policy = {
@@ -228,8 +349,13 @@ country_event = {
 			text = WILL_TURN_TO_MACHINE_TERMINATOR
 		}
 
-		force_add_civic = civic_machine_terminator
-		force_add_civic = civic_become_the_crisis
+		if = {
+			limit = {
+				NOT = { has_civic = civic_become_the_crisis }
+			}
+			force_add_civic = civic_machine_terminator
+			force_add_civic = civic_become_the_crisis
+		}
 		hidden_effect = {
 			country_event = { id = no_alt_win_crisis.3 }
 			set_policy = {

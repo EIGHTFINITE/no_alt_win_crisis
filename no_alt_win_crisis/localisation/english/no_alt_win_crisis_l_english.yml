@@ -8,6 +8,7 @@ WILL_TURN_TO_SCORCHED_EARTH: "This option will cause us to become a §Y$civic_sc
 WILL_TURN_TO_HIVE_DEVOURING_SWARM: "This option will cause us to become a §Y$civic_hive_devouring_swarm$§! empire."
 WILL_TURN_TO_HIVE_SCORCHED_EARTH: "This option will cause us to become a §Y$civic_hive_scorched_earth$§! empire."
 WILL_TURN_TO_MACHINE_TERMINATOR: "This option will cause us to become a §Y$civic_machine_terminator$§! empire."
+will_replace_hive_civics: "Removed civics will be replaced with the first compatible civic from the following list: \n- ['civic:civic_hive_aerospace_adaptation']$NEW_LINE$- ['civic:civic_hive_shared_genetics']$NEW_LINE$- ['civic:civic_hive_subspace_ephapse']$NEW_LINE$- ['civic:civic_hive_strength_of_legions']$NEW_LINE$- ['civic:civic_hive_cordyceptic_drones']$NEW_LINE$- ['civic:civic_hive_hyperspace_specialty']$NEW_LINE$- ['civic:civic_hive_divided_attention']"
 councilor_machine_terminator: "$councilor_fanatic_purifiers$"
 councilor_machine_terminator_female: "$councilor_fanatic_purifiers$"
 councilor_machine_terminator_desc: "$councilor_fanatic_purifiers_desc$"
