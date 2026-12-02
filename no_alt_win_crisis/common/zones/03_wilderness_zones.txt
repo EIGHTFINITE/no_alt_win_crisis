@@ -295,6 +295,14 @@ zone_trade_wilderness = {
 
 	included_building_sets = {
 		trade
+		urban
+		resort
+	}
+
+	excluded_building_sets = {
+		generator
+		mining
+		farming
 	}
 
 	inline_script = {
