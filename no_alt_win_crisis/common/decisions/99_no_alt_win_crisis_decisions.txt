@@ -1,0 +1,78 @@
+decision_wilderness_dismantle_habitat = {
+	important = yes
+	sound = event_administrative_work
+	icon = decision_glitchy_matrix
+	enactment_time = 30
+	resources = {
+		category = decisions
+		cost = {
+			unity = 200
+		}
+	}
+
+	potential = {
+		exists = from
+		from = {
+			is_wilderness_empire = yes
+		}
+		exists = space_owner
+		space_owner = { is_same_value = from }
+		is_planet_class = pc_habitat
+	}
+
+	allow = {
+		is_capital = no
+	}
+
+	effect = {
+		space_owner = {
+			add_resource = {
+				alloys = 500
+			}
+		}
+		destroy_colony = yes
+		remove_planet = yes
+		orbit = {
+			remove_planet_flag = has_megastructure
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_wilderness_abandon_colony = {
+	owned_planets_only = yes
+	important = yes
+	sound = event_administrative_work
+	icon = wilderness_planet_expand
+	enactment_time = 30
+	resources = {
+		category = decisions
+		cost = {
+			unity = 200
+		}
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+		}
+		NOT = { is_planet_class = pc_habitat }
+		is_habitable_for_wilderness = no
+	}
+
+	allow = {
+		is_capital = no
+	}
+
+	effect = {
+		destroy_colony = yes
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

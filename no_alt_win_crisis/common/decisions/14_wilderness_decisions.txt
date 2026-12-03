@@ -7,6 +7,7 @@ decision_wilderness_expand = {
 	potential = {
 		exists = owner
 		owner = { is_wilderness_empire = yes }
+		is_habitable_for_wilderness = yes
 		OR = {
 			planet_size < @habitable_planet_max_size
 			AND = {
@@ -29,6 +30,12 @@ decision_wilderness_expand = {
 
 	effect = {
 		change_planet_size = 1
+		hidden_effect = {
+			set_variable = {
+				which = ice_dumping_happened
+				value = 0
+			}
+		}
 	}
 
 	on_queued = {

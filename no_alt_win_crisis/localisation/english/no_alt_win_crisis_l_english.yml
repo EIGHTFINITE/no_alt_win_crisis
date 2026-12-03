@@ -1,4 +1,9 @@
 ﻿l_english:
+decision_flood_habitat_tooltip: "Habitability: §R-20%§!\nConsidered an §YOcean§! world for §YAquatic§! species."
+decision_wilderness_dismantle_habitat: "Dismantle Habitat"
+decision_wilderness_dismantle_habitat_desc: "$MEGASTRUCTURE_DISMANTLE_DIALOG_DESC$"
+decision_wilderness_abandon_colony: "Abandon Colony"
+decision_wilderness_abandon_colony_desc: "$WILDERNESS_NATURAL_WORLDS_DECLINE$"
 trait_crisis_infernal: "$trait_infernal$"
 trait_crisis_infernal_desc: "This species evolved tissues of metallic alloys to grow and thrive on hot planets where traditional organics would cook."
 TRAIT_CRISIS_INFERNAL_EFFECT: "$pc_volcanic$ $HABITABILITY$: §G+20%§! $TABBED_NEW_LINE$- Minimum $HABITABILITY$ (§H$pc_volcanic$§!): §Y+50%§!"

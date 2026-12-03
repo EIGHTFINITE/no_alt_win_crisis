@@ -1,0 +1,109 @@
+@machineCost = 10000
+@machineTime = 7200
+@machineBiomassCost = 8000 #Intentionally larger
+
+terraform_link = {
+	from = "pc_relic"
+	to = "pc_ocean"
+
+	resources = {
+		category = terraforming_ocean
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = @machineCost
+			BIOMASS_COST = @machineBiomassCost
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = @machineTime
+
+	potential = {
+		exists = owner
+		owner = { is_wilderness_empire = yes }
+		from = {
+			is_colony = yes
+			is_under_colonization = no
+		}
+	}
+
+	condition = {
+		has_technology = "tech_climate_restoration"
+	}
+
+	effect = {
+		from = {
+			reroll_deposits = yes
+			clear_blockers = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0
+			is_machine_empire = yes
+		}
+		modifier = {
+			factor = 4
+			has_aquatic_trait = yes
+		}
+	}
+}
+
+terraform_link = {
+	from = "pc_city"
+	to = "pc_ocean"
+
+	resources = {
+		category = terraforming_ocean
+
+		inline_script = {
+			script = terraform/triggered_costs
+			ENERGY_COST = @machineCost
+			BIOMASS_COST = @machineBiomassCost
+		}
+	}
+
+	inline_script = {
+		script = terraform/wilderness_biomass
+	}
+
+	duration = @machineTime
+
+	potential = {
+		exists = owner
+		owner = { is_wilderness_empire = yes }
+		from = {
+			is_colony = yes
+			is_under_colonization = no
+		}
+	}
+
+	condition = {
+		has_technology = "tech_climate_restoration"
+	}
+
+	effect = {
+		from = {
+			reroll_deposits = yes
+			clear_blockers = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0
+			is_machine_empire = yes
+		}
+		modifier = {
+			factor = 4
+			has_aquatic_trait = yes
+		}
+	}
+}
