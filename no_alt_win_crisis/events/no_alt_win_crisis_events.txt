@@ -430,26 +430,36 @@ country_event = {
 			if = {
 				limit = {
 					any_federation_ally = {
-						species = {
-							is_same_species = root.species
-						}
 						has_federation = yes
-					}
-				}
-				every_federation_ally = {
-					limit = {
-						NOT = {
+						OR = {
+							root = { is_overlord_to = prev }
 							species = {
 								is_same_species = root.species
 							}
 						}
+					}
+				}
+				every_federation_ally = {
+					limit = {
 						has_federation = yes
+						NOR = {
+							root = { is_overlord_to = prev }
+							species = {
+								is_same_species = root.species
+							}
+						}
 					}
 					leave_alliance = { override_requirements = yes }
 				}
 			}
 			else = {
 				leave_alliance = { override_requirements = yes }
+				every_subject = {
+					limit = {
+						has_federation = yes
+					}
+					leave_alliance = { override_requirements = yes }
+				}
 			}
 		}
 		if = {
@@ -468,21 +478,18 @@ country_event = {
 							is_same_species = root.species
 						}
 					}
-				}
-				if = {
-					limit = {
-						has_federation = yes
-					}
-					leave_alliance = { override_requirements = yes }
+					has_federation = no
 				}
 				set_subject_of = { who = none }
 			}
-			if = {
-				limit = {
-					is_galactic_community_formed = yes
-					is_galactic_community_member = yes
+			else = {
+				if = {
+					limit = {
+						is_galactic_community_formed = yes
+						is_galactic_community_member = yes
+					}
+					remove_from_galactic_community = yes
 				}
-				remove_from_galactic_community = yes
 			}
 		}
 		awaken_guardians_of_the_galaxy = yes
@@ -514,12 +521,15 @@ country_event = {
 				any_playable_country = {
 					is_galactic_community_formed = yes
 					is_galactic_community_member = yes
+					is_homicidal = no
 					NOT = { is_in_federation_with = event_target:new_crisis }
 				}
 			}
 			random_playable_country = {
 				limit = {
+					is_galactic_community_formed = yes
 					is_galactic_community_member = yes
+					is_homicidal = no
 					NOT = { is_in_federation_with = event_target:new_crisis }
 				}
 				save_event_target_as = community_war_leader
@@ -528,6 +538,7 @@ country_event = {
 		else = {
 			random_playable_country = {
 				limit = {
+					is_homicidal = no
 					NOT = { is_in_federation_with = event_target:new_crisis }
 				}
 				save_event_target_as = community_war_leader
