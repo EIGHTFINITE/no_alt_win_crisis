@@ -455,7 +455,12 @@ menp_cosmo_features_1 = {
 #FE Ships 1
 menp_cosmo_ship_2 = {
 	icon = "GFX_crisis_icon_fe_ship_1"
-	custom_tooltip = unlocks_ship_2_either
+	custom_tooltip = unlocks_ship_2
+}
+
+menp_cosmo_ship_2_bio = {
+	icon = "GFX_crisis_icon_fe_ship_1"
+	custom_tooltip = unlocks_ship_2_bio
 }
 
 #Dark Matter 2
@@ -483,7 +488,12 @@ menp_cosmo_features_2 = {
 #FE Ships 3
 menp_cosmo_ship_3 = {
 	icon = "GFX_crisis_icon_fe_ship_2"
-	custom_tooltip = unlocks_ship_3_either
+	custom_tooltip = unlocks_ship_3
+}
+
+menp_cosmo_ship_3_bio = {
+	icon = "GFX_crisis_icon_fe_ship_2"
+	custom_tooltip = unlocks_ship_3_bio
 }
 
 #FE Buildings 3
@@ -511,7 +521,12 @@ menp_cosmo_features_3 = {
 #FE Ships 3
 menp_cosmo_ship_4 = {
 	icon = "GFX_crisis_icon_fe_ship_3"
-	custom_tooltip = unlocks_ship_4_either
+	custom_tooltip = unlocks_ship_4
+}
+
+menp_cosmo_ship_4 = {
+	icon = "GFX_crisis_icon_fe_ship_3"
+	custom_tooltip = unlocks_ship_4_bio
 }
 
 #FE Buildings 4
