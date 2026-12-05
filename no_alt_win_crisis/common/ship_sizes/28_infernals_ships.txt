@@ -55,7 +55,7 @@ ember_cruiser = {
 	}
 
 	potential_country = {
-		has_crisis_level = crisis_hyperthermia_level_3
+		has_crisis_level_crisis_hyperthermia_level_3 = yes
 	}
 
 	use_shipnames_from = cruiser
@@ -93,7 +93,7 @@ ember_cruiser = {
 			# Once the Hyperthermia crisis unlocks this hull, strongly prefer it over standard and bio ships.
 			modifier = {
 				factor = @special_ship_composition_preference
-				has_crisis_level = crisis_hyperthermia_level_3
+				has_crisis_level_crisis_hyperthermia_level_3 = yes
 			}
 			# Composition is shaped by the active fleet doctrine.
 			inline_script = {
@@ -143,7 +143,7 @@ ember_battleship = {
 	ship_roles = { artillery carrier gunship }
 
 	potential_country = {
-		has_crisis_level = crisis_hyperthermia_level_5
+		has_crisis_level_crisis_hyperthermia_level_5 = yes
 	}
 
 	use_shipnames_from = battleship
@@ -181,7 +181,7 @@ ember_battleship = {
 			# Once the Hyperthermia crisis unlocks this hull, strongly prefer it over standard and bio ships.
 			modifier = {
 				factor = @special_ship_composition_preference
-				has_crisis_level = crisis_hyperthermia_level_5
+				has_crisis_level_crisis_hyperthermia_level_5 = yes
 			}
 			# Composition is shaped by the active fleet doctrine.
 			inline_script = {

@@ -738,13 +738,13 @@ country_event = {
 		# Notifications
 		every_playable_country = {
 			limit = {
-				has_crisis_level = crisis_hyperthermia_level_5
+				has_crisis_level_crisis_hyperthermia_level_5 = yes
 			}
 			country_event = { id = infernals.1042 }
 		}
 		every_playable_country = {
 			limit = {
-				NOT = { has_crisis_level = crisis_hyperthermia_level_5 }
+				NOT = { has_crisis_level_crisis_hyperthermia_level_5 = yes }
 			}
 			country_event = { id = infernals.1043 }
 		}
@@ -784,13 +784,13 @@ situation_event = {
     title = infernals.1045.name
     desc = {
         trigger = {
-            owner = { has_crisis_level = crisis_hyperthermia_level_5 }
+            owner = { has_crisis_level_crisis_hyperthermia_level_5 = yes }
         }
         text = infernals.1045.desc1
     }
     desc = {
         trigger = {
-            owner = { NOT = { has_crisis_level = crisis_hyperthermia_level_5 } }
+            owner = { NOT = { has_crisis_level_crisis_hyperthermia_level_5 = yes } }
         }
         text = infernals.1045.desc2
     }
@@ -804,14 +804,14 @@ situation_event = {
         name = infernals.1045.a
         custom_tooltip = infernals.1045.a.tooltip
         trigger = {
-            owner = { has_crisis_level = crisis_hyperthermia_level_5 }
+            owner = { has_crisis_level_crisis_hyperthermia_level_5 = yes }
         }
     }
     option = {
         name = infernals.1045.a
         custom_tooltip = infernals.1045.a.tooltip
         trigger = {
-            owner = { NOT = { has_crisis_level = crisis_hyperthermia_level_5 } }
+            owner = { NOT = { has_crisis_level_crisis_hyperthermia_level_5 = yes } }
         }
     }
 }
@@ -824,7 +824,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		has_crisis_level = crisis_hyperthermia_level_5
+		has_crisis_level_crisis_hyperthermia_level_5 = yes
 	}
 
 	immediate = {
@@ -1241,7 +1241,7 @@ country_event = {
     # Red Star objective - reward scales by system count
         if = {
             limit = {
-                has_crisis_level = crisis_hyperthermia_level_1
+                has_crisis_level_crisis_hyperthermia_level_1 = yes
                 is_nomadic = yes
             }
             set_variable = { which = hyperthermia_red_var value = 0 }
@@ -1269,7 +1269,7 @@ country_event = {
             }
         }
         else_if = {
-            limit = { has_crisis_level = crisis_hyperthermia_level_1 }
+            limit = { has_crisis_level_crisis_hyperthermia_level_1 = yes }
             export_trigger_value_to_variable = {
                 trigger = count_planet_within_border
                 parameters = {
@@ -1321,7 +1321,7 @@ country_event = {
     # Situation Progress
         if = {
             limit = {
-                has_crisis_level = crisis_hyperthermia_level_5
+                has_crisis_level_crisis_hyperthermia_level_5 = yes
             }
             if = {
                 limit = { is_nomadic = yes }
@@ -1457,7 +1457,7 @@ carrier_event = {
     immediate = {
         event_target:fire_crisis = {
             if = {
-                limit = { NOT = { has_crisis_level = crisis_hyperthermia_level_5 } }
+                limit = { NOT = { has_crisis_level_crisis_hyperthermia_level_5 = yes } }
                 root = {
                     set_planet_entity = { entity = "infernal_small_crisis_star_entity" }
                     hyperthermia_deposit_effect = yes
@@ -1551,7 +1551,7 @@ carrier_event = {
     trigger = {
         has_orbital_bombardment_stance = firestorm
         NOT = { has_carrier_flag = crisobj_planet_firestorm }
-        from = { has_menace_perk = menp_hyperthermia_flames }
+        from = { has_menace_perk_menp_hyperthermia_flames = yes }
         planet_devastation >= 100
     }
 
@@ -1643,7 +1643,7 @@ country_event = {
 
     trigger = {
         has_ascension_perk = ap_galactic_hyperthermia
-        has_crisis_level = crisis_hyperthermia_level_1
+        has_crisis_level_crisis_hyperthermia_level_1 = yes
     }
 
     immediate = {
@@ -1665,7 +1665,7 @@ carrier_event = {
     trigger = {
         from = {
             has_ascension_perk = ap_galactic_hyperthermia
-            has_crisis_level = crisis_hyperthermia_level_1
+            has_crisis_level_crisis_hyperthermia_level_1 = yes
         }
         is_planet_class = pc_volcanic
     }
@@ -1684,7 +1684,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		has_menace_perk = menp_hyperthermia_coronal
+		has_menace_perk_menp_hyperthermia_coronal = yes
 	}
 
 	immediate = {
@@ -1711,7 +1711,7 @@ country_event = {
 				if = {
 					limit = {
 						root = {
-							has_menace_perk = menp_hyperthermia_critical_mass
+							has_menace_perk_menp_hyperthermia_critical_mass = yes
 							OR = {
 								controlled_systems >= value:gh_critical_mass_value
 								AND = {

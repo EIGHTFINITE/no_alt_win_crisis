@@ -16,3 +16,343 @@ blocks_minister_of_state = {
 		has_valid_civic = civic_machine_terminator
 	}
 }
+
+has_total_war_cb = {
+	OR = {
+		#attacker checks
+		AND = {
+			OR = {
+				is_country_type = default
+				is_country_type = awakened_fallen_empire
+				is_country_type = fallen_empire
+			}
+			OR = {
+				is_country_type = awakened_fallen_empire
+				has_valid_civic = civic_hive_devouring_swarm
+				has_menace_perk_menp_behemoth_ever_hungry = yes
+				has_valid_civic = civic_machine_assimilator
+				has_valid_civic = civic_scorched_earth
+				has_valid_civic = civic_hive_scorched_earth
+				AND = {
+					has_valid_civic = civic_machine_terminator
+					from = {
+						NOR = {
+							has_country_flag = synthetic_empire
+							is_machine_empire = yes
+							is_individual_machine = yes
+						}
+					}
+				}
+				AND = {
+					has_valid_civic = civic_fanatic_purifiers
+					NOT = { is_same_species = from }
+				}
+			}
+		}
+		#end threat checks
+		AND = {
+			is_country_type = default
+			NOR = {
+				is_country_type = awakened_fallen_empire
+				has_valid_civic = civic_fanatic_purifiers
+				has_valid_civic = civic_hive_devouring_swarm
+				has_valid_civic = civic_machine_assimilator
+				has_valid_civic = civic_machine_terminator
+				has_valid_civic = civic_scorched_earth
+				has_valid_civic = civic_hive_scorched_earth
+			}
+			from = {
+				is_valid_end_threat_target = yes
+			}
+		}
+		# EotC Total War
+		has_country_flag = reached_eotc_situation_stage2
+		# Total War against EotC
+		AND = {
+			has_country_flag = can_declare_total_war_to_eotc
+			from = { has_covenant_with_end_of_the_cycle = yes }
+		}
+	}
+}
+
+is_valid_end_threat_target = {
+	OR = {
+		is_country_type = awakened_fallen_empire
+		is_country_type = synth_queen
+		has_valid_civic = civic_fanatic_purifiers
+		has_valid_civic = civic_hive_devouring_swarm
+		has_valid_civic = civic_machine_assimilator
+		has_valid_civic = civic_machine_terminator
+		has_valid_civic = civic_scorched_earth
+		has_valid_civic = civic_hive_scorched_earth
+		has_menace_perk_menp_behemoth_ever_hungry = yes
+		has_country_flag = heir_of_the_khan_khan
+		AND = {
+			root = { has_country_flag = heir_of_the_khan_khan }
+			OR = {
+				is_galactic_emperor = yes
+				is_galactic_custodian = yes
+				has_been_declared_crisis = yes
+			}
+		}
+	}
+}
+
+is_homicidal = {
+	OR = {
+		has_valid_civic = civic_fanatic_purifiers
+		has_valid_civic = civic_machine_terminator
+		has_valid_civic = civic_hive_devouring_swarm
+		has_valid_civic = civic_scorched_earth
+		has_valid_civic = civic_hive_scorched_earth
+		has_menace_perk_menp_behemoth_ever_hungry = yes
+	}
+}
+
+values_others = {
+	AND = {
+		OR = {
+			is_xenophile = yes
+			has_valid_civic = civic_hive_empath
+			has_valid_civic = civic_machine_servitor
+			has_valid_civic = civic_machine_exploration_protocol
+			has_origin = origin_fruitful
+			has_animal_handler_job = yes
+			has_symbiosis_integrator_job = yes
+			has_valid_civic = civic_hive_familiar_face
+		}
+		NOT = {
+			has_menace_perk_menp_behemoth_ever_hungry = yes
+		}
+	}
+}
+
+can_talk_to_prethoryn = {
+	OR = {
+		owner_species = { is_psionic_species = yes }
+		owner_species = { has_trait = trait_hive_mind }
+		has_menace_perk_menp_behemoth_mind_meld = yes
+	}
+}
+
+has_been_declared_crisis = {
+	has_country_flag = declared_crisis
+}
+
+is_level_4_player_crisis = {
+	OR = {
+		has_crisis_level_crisis_level_4 = yes
+		has_crisis_level_crisis_cosmogenesis_level_4 = yes
+		has_crisis_level_crisis_behemoth_level_4 = yes
+		has_crisis_level_crisis_hyperthermia_level_4 = yes
+	}
+}
+
+is_level_5_player_crisis = {
+	OR = {
+		has_crisis_level_crisis_level_5 = yes
+		has_crisis_level_crisis_cosmogenesis_level_5 = yes
+		has_crisis_level_crisis_behemoth_level_5 = yes
+		has_crisis_level_crisis_hyperthermia_level_5 = yes
+	}
+}
+
+has_crisis_level_crisis_level_2 = {
+	has_ascension_perk = ap_become_the_crisis
+	OR = {
+		has_crisis_level = crisis_level_2
+		has_modifier = menp_crisis_corvette
+	}
+}
+
+has_crisis_level_crisis_level_3 = {
+	has_ascension_perk = ap_become_the_crisis
+	OR = {
+		has_crisis_level = crisis_level_3
+		has_modifier = menp_crisis_destroyer
+	}
+}
+
+has_crisis_level_crisis_level_4 = {
+	has_ascension_perk = ap_become_the_crisis
+	OR = {
+		has_crisis_level = crisis_level_4
+		has_modifier = menp_crisis_cruiser
+	}
+}
+
+has_crisis_level_crisis_level_5 = {
+	has_ascension_perk = ap_become_the_crisis
+	OR = {
+		has_crisis_level = crisis_level_5
+		has_modifier = menp_megastructure
+	}
+}
+
+has_crisis_level_crisis_cosmogenesis_level_2 = {
+	has_ascension_perk = ap_cosmogenesis
+	OR = {
+		has_crisis_level = crisis_cosmogenesis_level_2
+		has_modifier = menp_cosmo_features_2
+	}
+}
+
+has_crisis_level_crisis_cosmogenesis_level_3 = {
+	has_ascension_perk = ap_cosmogenesis
+	OR = {
+		has_crisis_level = crisis_cosmogenesis_level_3
+		has_modifier = menp_cosmo_features_3
+	}
+}
+
+has_crisis_level_crisis_cosmogenesis_level_4 = {
+	has_ascension_perk = ap_cosmogenesis
+	OR = {
+		has_crisis_level = crisis_cosmogenesis_level_4
+		has_modifier = menp_cosmo_features_4
+	}
+}
+
+has_crisis_level_crisis_cosmogenesis_level_5 = {
+	has_ascension_perk = ap_cosmogenesis
+	OR = {
+		has_crisis_level = crisis_cosmogenesis_level_5
+		has_modifier = menp_cosmo_features_5
+	}
+}
+
+has_crisis_level_crisis_behemoth_level_4 = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_crisis_level = crisis_behemoth_level_4
+		has_modifier = menp_behemoth_hatchling_2
+	}
+}
+
+has_crisis_level_crisis_behemoth_level_5 = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_crisis_level = crisis_behemoth_level_5
+		has_modifier = menp_behemoth_mind_meld
+	}
+}
+
+has_crisis_level_crisis_hyperthermia_level_1 = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_crisis_level = crisis_hyperthermia_level_1
+		has_modifier = menp_hyperthermia_crystals
+	}
+}
+
+has_crisis_level_crisis_hyperthermia_level_2 = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_crisis_level = crisis_hyperthermia_level_2
+		has_modifier = menp_hyperthermia_radiant
+	}
+}
+
+has_crisis_level_crisis_hyperthermia_level_3 = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_crisis_level = crisis_hyperthermia_level_3
+		has_modifier = menp_hyperthermia_cruiser
+	}
+}
+
+has_crisis_level_crisis_hyperthermia_level_4 = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_crisis_level = crisis_hyperthermia_level_4
+		has_modifier = menp_hyperthermia_reactors
+	}
+}
+
+has_crisis_level_crisis_hyperthermia_level_5 = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_crisis_level = crisis_hyperthermia_level_5
+		has_modifier = menp_hyperthermia_battleship
+	}
+}
+
+has_crisis_perk_menp_undertaker = {
+	has_ascension_perk = ap_become_the_crisis
+	OR = {
+		has_crisis_perk = menp_undertaker
+		has_modifier = menp_undertaker
+	}
+}
+
+has_menace_perk_menp_behemoth_ever_hungry = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_menace_perk = menp_behemoth_ever_hungry
+		has_modifier = menp_behemoth_ever_hungry
+	}
+}
+
+has_menace_perk_menp_behemoth_mind_meld = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_menace_perk = menp_behemoth_mind_meld
+		has_modifier = menp_behemoth_mind_meld
+	}
+}
+
+has_crisis_perk_menp_behemoth_egg = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_crisis_perk = menp_behemoth_egg
+		has_modifier = menp_behemoth_egg
+	}
+}
+
+has_crisis_perk_menp_behemoth_hatchling = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_crisis_perk = menp_behemoth_hatchling
+		has_modifier = menp_behemoth_hatchling
+	}
+}
+
+has_crisis_perk_menp_behemoth_hatchling_2 = {
+	has_ascension_perk = ap_behemoths
+	OR = {
+		has_crisis_perk = menp_behemoth_hatchling_2
+		has_modifier = menp_behemoth_hatchling_2
+	}
+}
+
+has_menace_perk_menp_hyperthermia_flames = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_menace_perk = menp_hyperthermia_flames
+		has_modifier = menp_hyperthermia_flames
+	}
+}
+
+has_menace_perk_menp_hyperthermia_harnessing = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_menace_perk = menp_hyperthermia_harnessing
+		has_modifier = menp_hyperthermia_harnessing
+	}
+}
+
+has_menace_perk_menp_hyperthermia_coronal = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_menace_perk = menp_hyperthermia_coronal
+		has_modifier = menp_hyperthermia_coronal
+	}
+}
+
+has_menace_perk_menp_hyperthermia_critical_mass = {
+	has_ascension_perk = ap_galactic_hyperthermia
+	OR = {
+		has_menace_perk = menp_hyperthermia_critical_mass
+		has_modifier = menp_hyperthermia_critical_mass
+	}
+}

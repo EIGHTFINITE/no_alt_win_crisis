@@ -31,7 +31,7 @@ district_ark_city = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}

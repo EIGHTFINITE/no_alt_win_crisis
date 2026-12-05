@@ -11,13 +11,13 @@ tech_fe_affluence_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_5
+				has_crisis_level_crisis_cosmogenesis_level_5 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_5 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_5 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -54,13 +54,13 @@ tech_fe_nourishment_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_2
+				has_crisis_level_crisis_cosmogenesis_level_2 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_2 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_2 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -101,13 +101,13 @@ tech_fe_fabricator_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_4
+				has_crisis_level_crisis_cosmogenesis_level_4 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_4 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_4 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -140,13 +140,13 @@ tech_fe_singularity_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_2
+				has_crisis_level_crisis_cosmogenesis_level_2 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_2 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_2 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -179,13 +179,13 @@ tech_fe_forge_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_5
+				has_crisis_level_crisis_cosmogenesis_level_5 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_5 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_5 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -218,13 +218,13 @@ tech_fe_dome_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_1
+				has_ascension_perk = ap_cosmogenesis
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_1 }
+			NOT = { has_ascension_perk = ap_cosmogenesis }
 		}
 		modifier = {
 			factor = 1.5
@@ -257,13 +257,13 @@ tech_fe_fortress_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_3
+				has_crisis_level_crisis_cosmogenesis_level_3 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_3 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_3 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -296,13 +296,13 @@ tech_fe_administration_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_3
+				has_crisis_level_crisis_cosmogenesis_level_3 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_3 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_3 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -346,13 +346,13 @@ tech_fe_assembly_1 = { #Not for Hives
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_4
+				has_crisis_level_crisis_cosmogenesis_level_4 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_4 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_4 = yes }
 		}
 		modifier = {
 			factor = 0
@@ -389,13 +389,13 @@ tech_fe_clinic_1 = { #Not for Machines
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_4
+				has_crisis_level_crisis_cosmogenesis_level_4 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_4 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_4 = yes }
 		}
 		modifier = {
 			factor = 0
@@ -432,13 +432,13 @@ tech_fe_security_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_1
+				has_ascension_perk = ap_cosmogenesis
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_1 }
+			NOT = { has_ascension_perk = ap_cosmogenesis }
 		}
 		modifier = {
 			factor = 1.5
@@ -471,13 +471,13 @@ tech_fe_market_1 = { # Not for gestalt
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_3
+				has_crisis_level_crisis_cosmogenesis_level_3 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_3 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_3 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -510,13 +510,13 @@ tech_fe_silo_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_1
+				has_ascension_perk = ap_cosmogenesis
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_1 }
+			NOT = { has_ascension_perk = ap_cosmogenesis }
 		}
 		modifier = {
 			factor = 1.5
@@ -549,13 +549,13 @@ tech_fe_entertainment_1 = { # Not for gestalt
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_4
+				has_crisis_level_crisis_cosmogenesis_level_4 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_4 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_4 = yes }
 		}
 		modifier = {
 			factor = 0
@@ -592,13 +592,13 @@ tech_fe_lab_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_5
+				has_crisis_level_crisis_cosmogenesis_level_5 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_5 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_5 = yes }
 		}
 		modifier = {
 			factor = 1.5
@@ -631,13 +631,13 @@ tech_fe_mine_1 = {
 		modifier = {
 			factor = 0
 			NOR = {
-				has_crisis_level = crisis_cosmogenesis_level_2
+				has_crisis_level_crisis_cosmogenesis_level_2 = yes
 				has_ascension_perk = ap_enigmatic_engineering
 			}
 		}
 		modifier = {
 			factor = 0.025
-			NOT = { has_crisis_level = crisis_cosmogenesis_level_2 }
+			NOT = { has_crisis_level_crisis_cosmogenesis_level_2 = yes }
 		}
 		modifier = {
 			factor = 1.5

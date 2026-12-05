@@ -60,7 +60,7 @@ district_city = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}
@@ -220,7 +220,7 @@ district_crashed_slaver_ship = {
 			NAND = {
 				is_capital = yes
 				owner = {
-					has_menace_perk = menp_behemoth_mind_meld
+					has_menace_perk_menp_behemoth_mind_meld = yes
 				}
 			}
 			owner = { is_wilderness_empire = no }
@@ -1071,7 +1071,7 @@ district_hive = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}
@@ -1494,7 +1494,7 @@ district_nexus = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}

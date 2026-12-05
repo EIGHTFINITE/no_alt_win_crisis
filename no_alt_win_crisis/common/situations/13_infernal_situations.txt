@@ -756,13 +756,13 @@ situation_galactic_hyperthermia = {
 	situation_log_category = ambitions
 	desc = {
 		trigger = {
-			owner = { has_crisis_level = crisis_hyperthermia_level_5 }
+			owner = { has_crisis_level_crisis_hyperthermia_level_5 = yes }
 		}
 		text = situation_hyperthermia_desc_perp
 	}
 	desc = {
 		trigger = {
-			owner = { NOT = { has_crisis_level = crisis_hyperthermia_level_5 } }
+			owner = { NOT = { has_crisis_level_crisis_hyperthermia_level_5 = yes } }
 		}
 		text = situation_hyperthermia_desc
 	}
@@ -773,7 +773,7 @@ situation_galactic_hyperthermia = {
 			if = {
 				limit = {
 					owner = {
-						has_crisis_level = crisis_hyperthermia_level_5
+						has_crisis_level_crisis_hyperthermia_level_5 = yes
 						is_same_value = event_target:hyperthermia_empire
 					}
 				}

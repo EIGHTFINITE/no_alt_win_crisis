@@ -183,7 +183,7 @@ wg_end_threat_swarm = {
 			OR = {
 				has_valid_civic = civic_hive_devouring_swarm
 				has_valid_civic = civic_hive_scorched_earth
-				has_menace_perk = menp_behemoth_ever_hungry
+				has_menace_perk_menp_behemoth_ever_hungry = yes
 			}
 		}
 	}

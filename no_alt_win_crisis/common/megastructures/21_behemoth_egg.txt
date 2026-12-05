@@ -30,7 +30,7 @@ behemoth_egg = {
 
 	potential = {
 		owner = {
-			has_crisis_perk = menp_behemoth_egg
+			has_crisis_perk_menp_behemoth_egg = yes
 		}
 	}
 
@@ -137,7 +137,7 @@ behemoth_egg_hatch = {
 	possible = {
 		exists = from
 		from = {
-			has_crisis_perk = menp_behemoth_hatchling
+			has_crisis_perk_menp_behemoth_hatchling = yes
 		}
 	}
 
@@ -580,7 +580,7 @@ behemoth_chrysalis_hatch = {
 		custom_tooltip = {
 			fail_text = behemoth_cocoon_tt
 			from? = {
-				has_crisis_perk = menp_behemoth_hatchling_2
+				has_crisis_perk_menp_behemoth_hatchling_2 = yes
 			}
 		}
 	}
@@ -684,7 +684,7 @@ behemoth_chrysalis_big_hatch = {
 		custom_tooltip = {
 			fail_text = behemoth_cocoon_tt
 			from? = {
-				has_crisis_perk = menp_behemoth_hatchling_2
+				has_crisis_perk_menp_behemoth_hatchling_2 = yes
 			}
 		}
 	}

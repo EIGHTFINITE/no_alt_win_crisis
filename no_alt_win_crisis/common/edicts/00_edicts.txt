@@ -2564,7 +2564,7 @@ entropy_harnessing = {
 			multiplier = value:edict_size_effect
 		}
 	}
-	potential = { has_menace_perk = menp_hyperthermia_harnessing }
+	potential = { has_menace_perk_menp_hyperthermia_harnessing = yes }
 	modifier = {
 		planet_technician_energy_produces_add = -2.5
 		planet_technician_entropy_crystals_produces_add = 0.4

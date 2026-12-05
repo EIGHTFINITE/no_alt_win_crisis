@@ -31,7 +31,7 @@ district_rw_city = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}
@@ -220,7 +220,7 @@ district_rw_hive = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}
@@ -336,7 +336,7 @@ district_rw_nexus = {
 		NAND = {
 			is_capital = yes
 			owner = {
-				has_menace_perk = menp_behemoth_mind_meld
+				has_menace_perk_menp_behemoth_mind_meld = yes
 			}
 		}
 	}

@@ -11,7 +11,7 @@ galactic_crucible_0 = {
 		}
 	}
 	potential = {
-		has_crisis_level = crisis_hyperthermia_level_1
+		has_crisis_level_crisis_hyperthermia_level_1 = yes
 		NOT = {
 			has_country_flag = built_galactic_crucible
 		}
@@ -167,7 +167,7 @@ galactic_crucible_1 = {
 		country_naval_cap_add = 150
 	}
 	upgrade_from = { galactic_crucible_0 }
-	potential = { has_crisis_level = crisis_hyperthermia_level_1 }
+	potential = { has_crisis_level_crisis_hyperthermia_level_1 = yes }
 	on_build_complete = {
 		from = {
 			set_country_flag = Hyperthermia_Lv2_unlocked
@@ -205,7 +205,7 @@ galactic_crucible_2 = {
 		country_naval_cap_add = 225
 	}
 	upgrade_from = { galactic_crucible_1 }
-	potential = { has_crisis_level = crisis_hyperthermia_level_2 }
+	potential = { has_crisis_level_crisis_hyperthermia_level_2 = yes }
 	on_build_complete = {
 		from = {
 			set_country_flag = Hyperthermia_Lv3_unlocked

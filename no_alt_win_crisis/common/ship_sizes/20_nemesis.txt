@@ -32,7 +32,7 @@ crisis_corvette = {
 	use_shipnames_from = corvette
 
 	potential_country = {
-		has_crisis_level = crisis_level_2
+		has_crisis_level_crisis_level_2 = yes
 	}
 
 	possible_country = {
@@ -75,7 +75,7 @@ crisis_corvette = {
 			# Once Become the Crisis unlocks this hull, strongly prefer it over standard and bio ships.
 			modifier = {
 				factor = @special_ship_composition_preference
-				has_crisis_level = crisis_level_2
+				has_crisis_level_crisis_level_2 = yes
 			}
 			# Composition is shaped by the active fleet doctrine.
 			inline_script = {
@@ -117,7 +117,7 @@ crisis_destroyer = {
 	ship_roles = { gunship brawler artillery explosive energy_torpedoes }
 
 	potential_country = {
-		has_crisis_level = crisis_level_3
+		has_crisis_level_crisis_level_3 = yes
 	}
 
 	possible_country = {
@@ -165,7 +165,7 @@ crisis_destroyer = {
 			# Once Become the Crisis unlocks this hull, strongly prefer it over standard and bio ships.
 			modifier = {
 				factor = @special_ship_composition_preference
-				has_crisis_level = crisis_level_3
+				has_crisis_level_crisis_level_3 = yes
 			}
 			# Composition is shaped by the active fleet doctrine.
 			inline_script = {
@@ -212,7 +212,7 @@ crisis_cruiser = {
 	ship_roles = { gunship brawler artillery }
 
 	potential_country = {
-		has_crisis_level = crisis_level_4
+		has_crisis_level_crisis_level_4 = yes
 	}
 
 	possible_country = {
@@ -260,7 +260,7 @@ crisis_cruiser = {
 			# Once Become the Crisis unlocks this hull, strongly prefer it over standard and bio ships.
 			modifier = {
 				factor = @special_ship_composition_preference
-				has_crisis_level = crisis_level_4
+				has_crisis_level_crisis_level_4 = yes
 			}
 			# Composition is shaped by the active fleet doctrine.
 			inline_script = {
@@ -308,7 +308,7 @@ star_eater = {
 	ship_roles = { artillery gunship }
 
 	potential_country = {
-		has_crisis_level = crisis_level_5
+		has_crisis_level_crisis_level_5 = yes
 	}
 
 	potential_construction = {

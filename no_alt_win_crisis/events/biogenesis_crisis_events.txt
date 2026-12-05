@@ -468,14 +468,14 @@ country_event = {
 			every_playable_country = { #Notify other level 5 Behemoths
 				limit = {
 					NOT = { is_same_value = root }
-					has_menace_perk = menp_behemoth_ever_hungry
+					has_menace_perk_menp_behemoth_ever_hungry = yes
 				}
 				country_event = { id = biocrisis.185 days = 1 }
 			}
 			every_playable_country = { #Notify the rest of the galacy
 				limit = {
 					NOT = { is_same_value = root }
-					NOT = { has_menace_perk = menp_behemoth_ever_hungry }
+					NOT = { has_menace_perk_menp_behemoth_ever_hungry = yes }
 				}
 				country_event = { id = biocrisis.187 days = 1 }
 			}
@@ -510,7 +510,7 @@ fleet_event = {
 						is_ship_size = behemoth_03
 						is_growth_complete = yes
 						owner = {
-							has_menace_perk	= menp_behemoth_mind_meld
+							has_menace_perk_menp_behemoth_mind_meld = yes
 						}
 					}
 				}
@@ -736,7 +736,7 @@ fleet_event = {
 
 	trigger = {
 		owner = {
-			NOT = { has_menace_perk	= menp_behemoth_mind_meld }
+			NOT = { has_menace_perk_menp_behemoth_mind_meld = yes }
 		}
 		any_owned_ship = {
 			NOT = { has_ship_flag = raging }
@@ -852,7 +852,7 @@ ship_event = {
 							}
 						}
 						event_target:behemoth_parent_country = {
-							NOT = { has_menace_perk	= menp_behemoth_mind_meld }
+							NOT = { has_menace_perk_menp_behemoth_mind_meld = yes }
 						}
 					}
 					AND = {
@@ -864,7 +864,7 @@ ship_event = {
 							any_situation = {
 								is_situation_type = situation_food_deficit
 							}
-							NOT = { has_menace_perk	= menp_behemoth_mind_meld }
+							NOT = { has_menace_perk_menp_behemoth_mind_meld = yes }
 						}
 					}
 				}
@@ -1408,12 +1408,12 @@ country_event = {
 		if = {
 			limit = {
 				any_country = {
-					has_menace_perk = menp_behemoth_ever_hungry
+					has_menace_perk_menp_behemoth_ever_hungry = yes
 				}
 			}
 			random_country = {
 				limit = {
-					has_menace_perk = menp_behemoth_ever_hungry
+					has_menace_perk_menp_behemoth_ever_hungry = yes
 				}
 				save_event_target_as = event_target:behemoth_empire
 			}
@@ -1475,7 +1475,7 @@ fleet_event = {
 			owner = {
 				NOR = {
 					has_country_flag = voidspawn_boss_met
-					has_crisis_level = crisis_behemoth_level_4
+					has_crisis_level_crisis_behemoth_level_4 = yes
 				}
 			}
 		}
@@ -1573,13 +1573,13 @@ country_event = {
 	title = "biocrisis.175.name"
 	desc = {
 		trigger = {
-			NOT = { has_menace_perk = menp_behemoth_ever_hungry }
+			NOT = { has_menace_perk_menp_behemoth_ever_hungry = yes }
 		}
 		text = biocrisis.175.desc
 	}
 	desc = {
 		trigger = {
-			has_menace_perk = menp_behemoth_ever_hungry
+			has_menace_perk_menp_behemoth_ever_hungry = yes
 		}
 		text = biocrisis.175.desc.kaiju
 	}
@@ -1600,13 +1600,13 @@ country_event = {
 	title = "biocrisis.180.name"
 	desc = {
 		trigger = {
-			NOT = { has_menace_perk = menp_behemoth_ever_hungry }
+			NOT = { has_menace_perk_menp_behemoth_ever_hungry = yes }
 		}
 		text = biocrisis.180.desc
 	}
 	desc = {
 		trigger = {
-			has_menace_perk = menp_behemoth_ever_hungry
+			has_menace_perk_menp_behemoth_ever_hungry = yes
 		}
 		text = biocrisis.180.desc.kaiju
 	}
@@ -1618,14 +1618,14 @@ country_event = {
 	option = {
 		name = biocrisis.180.a
 		trigger = {
-			NOT = { has_menace_perk = menp_behemoth_ever_hungry }
+			NOT = { has_menace_perk_menp_behemoth_ever_hungry = yes }
 		}
 	}
 
 	option = {
 		name = biocrisis.180.b
 		trigger = {
-			has_menace_perk = menp_behemoth_ever_hungry
+			has_menace_perk_menp_behemoth_ever_hungry = yes
 		}
 	}
 
@@ -1677,7 +1677,7 @@ country_event = {
 
 	trigger = {
 		NOT = { has_country_flag = king_of_monsters_achievement }
-		has_menace_perk = menp_behemoth_ever_hungry
+		has_menace_perk_menp_behemoth_ever_hungry = yes
 		has_country_flag = finished_behemoth_situation
 		NOT = { has_country_flag = behemoth_victory }
 		NOT = { any_situation = { is_situation_type = behemoth_finale_situation } }
@@ -1689,7 +1689,7 @@ country_event = {
 		NOT = {
 			any_playable_country = {
 				NOT = { is_same_value = root }
-				has_menace_perk = menp_behemoth_ever_hungry
+				has_menace_perk_menp_behemoth_ever_hungry = yes
 			}
 		}
 	}
@@ -2076,7 +2076,7 @@ country_event = {
 		}
 		OR = {
 			fromfrom.owner = {
-				has_menace_perk = menp_behemoth_ever_hungry
+				has_menace_perk_menp_behemoth_ever_hungry = yes
 			}
 			fromfrom = {
 				is_behemoth = yes
@@ -2324,7 +2324,7 @@ country_event = {
 
 	trigger = {
 		owner = {
-			has_menace_perk = menp_behemoth_ever_hungry
+			has_menace_perk_menp_behemoth_ever_hungry = yes
 			is_variable_set = growth_factor_variable
 			check_variable = {
 				which = growth_factor_variable
@@ -2930,7 +2930,7 @@ carrier_event = {
 	trigger = {
 		exists = owner
 		owner = {
-			has_menace_perk = menp_behemoth_mind_meld
+			has_menace_perk_menp_behemoth_mind_meld = yes
 		}
 	}
 
@@ -2970,7 +2970,7 @@ country_event = {
 			}
 			random_playable_country = {
 				limit = {
-					has_menace_perk = menp_behemoth_ever_hungry
+					has_menace_perk_menp_behemoth_ever_hungry = yes
 					NOT = {
 						any_controlled_ship = {
 							is_ship_size = behemoth_04

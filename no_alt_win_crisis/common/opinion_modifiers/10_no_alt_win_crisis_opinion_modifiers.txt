@@ -1,0 +1,222 @@
+triggered_opinion_crisis_empire_modifier = {
+	trigger = {
+		FROM = { has_modifier = menp_crisis_corvette }
+		NOT = { has_modifier = menp_objectives }
+		OR = {
+			FROM = { has_modifier = menp_megastructure }
+			has_intel_level = {
+				who = from
+				category = government
+				level >= 2
+			}
+		}
+	}
+
+	opinion = {
+		base = -60
+
+		modifier = {
+			add = -80
+			FROM = { has_modifier = menp_crisis_destroyer }
+		}
+		modifier = {
+			add = -100
+			FROM = { has_modifier = menp_crisis_cruiser }
+		}
+		modifier = {
+			add = -160 #-400 total
+			FROM = { has_modifier = menp_megastructure }
+		}
+	}
+}
+
+triggered_opinion_crisis_empire_neighbor_modifier = {
+	trigger = {
+		any_neighbor_country = {
+			has_modifier = menp_crisis_destroyer
+			relative_power = {
+				who = prev
+				value >= equivalent
+			}
+			from = {
+				NOR = {
+					has_modifier = menp_objectives
+					has_defensive_pact = prev
+					is_in_federation_with = prev
+					is_homicidal = yes
+				}
+			}
+		}
+		NOT = { has_modifier = menp_objectives }
+	}
+	opinion = {
+		base = 50
+	}
+}
+
+triggered_opinion_cosmogenesis_crisis_empire_modifier = {
+	trigger = {
+		FROM = { has_modifier = menp_cosmo_features_2 }
+		NOT = { has_modifier = menp_cosmo_features_1 }
+		OR = {
+			FROM = { has_modifier = menp_cosmo_features_5 }
+			has_intel_level = {
+				who = from
+				category = government
+				level >= 2
+			}
+		}
+	}
+
+	opinion = {
+		base = -30
+
+		modifier = {
+			add = -40
+			FROM = { has_modifier = menp_cosmo_features_3 }
+		}
+		modifier = {
+			add = -50
+			FROM = { has_modifier = menp_cosmo_features_4 }
+		}
+		modifier = {
+			add = -80
+			FROM = { has_modifier = menp_cosmo_features_5 }
+		}
+	}
+}
+
+triggered_opinion_hyperthermia_empire_modifier = {
+	trigger = {
+		FROM = { has_modifier = menp_hyperthermia_radiant }
+		NOR = {
+			has_modifier = menp_hyperthermia_crystals
+			is_infernal_empire = yes
+		}
+		OR = {
+			FROM = { has_modifier = menp_hyperthermia_battleship }
+			has_intel_level = {
+				who = from
+				category = government
+				level >= 2
+			}
+		}
+	}
+	opinion = {
+		base = -50
+		modifier = {
+			add = -50
+			FROM = {
+				has_modifier = menp_hyperthermia_cruiser
+				NOT = { has_country_flag = Hyperthermia_Lv4_denied }
+			}
+		}
+		modifier = {
+			add = -100
+			FROM = { has_modifier = menp_hyperthermia_reactors }
+		}
+		modifier = {
+			add = -150
+			FROM = { has_modifier = menp_hyperthermia_battleship }
+		}
+	}
+}
+
+triggered_opinion_ap_defender_of_the_galaxy_1_modifier = {
+	trigger = {
+		FROM = {
+			has_modifier = menp_defender_opinion_1
+		}
+		# Is not a Fallen Empire, Awakened Empire or Pre-FTL Empire
+		is_country_type = default
+		OR = {
+			# Is independent
+			is_subject = no
+			# Or a subject of another empire that is capable of independent diplomacy
+			AND = {
+				is_subject = yes
+				FROM = {
+					NOT = { is_overlord_to = PREV }
+				}
+				any_agreement = {
+					NOT = {
+						has_term_value = {
+							term = subject_diplomacy
+							value = subject_can_not_do_diplomacy
+						}
+					}
+				}
+			}
+		}
+	}
+
+	opinion = {
+		base = 40 # remember to update the crisis perk's tooltip
+	}
+}
+
+triggered_opinion_ap_defender_of_the_galaxy_2_modifier = {
+	trigger = {
+		FROM = {
+			has_modifier = menp_defender_opinion_2
+		}
+		# Is not a Fallen Empire, Awakened Empire or Pre-FTL Empire
+		is_country_type = default
+		OR = {
+			# Is independent
+			is_subject = no
+			# Or a subject of another empire that is capable of independent diplomacy
+			AND = {
+				is_subject = yes
+				FROM = {
+					NOT = { is_overlord_to = PREV }
+				}
+				any_agreement = {
+					NOT = {
+						has_term_value = {
+							term = subject_diplomacy
+							value = subject_can_not_do_diplomacy
+						}
+					}
+				}
+			}
+		}
+	}
+
+	opinion = {
+		base = 60 # remember to update the crisis perk's tooltip
+	}
+}
+
+triggered_opinion_ap_defender_of_the_galaxy_3_modifier = {
+	trigger = {
+		FROM = {
+			has_modifier = menp_defender_opinion_3
+		}
+		# Is not a Fallen Empire, Awakened Empire or Pre-FTL Empire
+		is_country_type = default
+		OR = {
+			# Is independent
+			is_subject = no
+			# Or a subject of another empire that is capable of independent diplomacy
+			AND = {
+				is_subject = yes
+				FROM = {
+					NOT = { is_overlord_to = PREV }
+				}
+				any_agreement = {
+					NOT = {
+						has_term_value = {
+							term = subject_diplomacy
+							value = subject_can_not_do_diplomacy
+						}
+					}
+				}
+			}
+		}
+	}
+
+	opinion = {
+		base = 100 # remember to update the crisis perk's tooltip
+	}
+}
