@@ -155,6 +155,7 @@ diplomatic_stance = {
 		valid = {
 			NOT = { has_valid_civic = civic_inwards_perfection }
 			is_unfriendly = no # Not homicidal or barbaric despoilers
+			has_menace_perk_menp_behemoth_ever_hungry = no
 		}
 
 		policy_flags = {
@@ -1169,6 +1170,7 @@ diplomatic_stance = {
 		valid = {
 			NOT = { has_valid_civic = civic_inwards_perfection }
 			is_unfriendly = no # Not homicidal or barbaric despoilers
+			has_menace_perk_menp_behemoth_ever_hungry = no
 		}
 
 		policy_flags = {
