@@ -381,7 +381,15 @@ menp_force_of_will_utopian_egalitarian = {
 	planet_stability_add = 10
 	planet_jobs_specialist_produces_mult = 0.30
 	show_only_custom_tooltip = no
-	custom_tooltip  = force_of_will_utopian_unlock_tt
+	custom_tooltip = force_of_will_utopian_unlock_tt
+}
+
+menp_force_of_will_utopian_authoritarian = {
+	icon = "GFX_crisis_icon_utopian_authoritarian"
+	planet_stability_add = 10
+	planet_jobs_worker_produces_mult = 0.15
+	show_only_custom_tooltip = no
+	custom_tooltip = force_of_will_utopian_unlock_tt
 }
 
 menp_force_of_will_utopian_materialist = {
@@ -391,7 +399,7 @@ menp_force_of_will_utopian_materialist = {
 	country_society_tech_research_speed = 0.30
 	country_engineering_tech_research_speed = 0.30
 	show_only_custom_tooltip = no
-	custom_tooltip  = force_of_will_utopian_unlock_tt
+	custom_tooltip = force_of_will_utopian_unlock_tt
 }
 
 menp_force_of_will_utopian_spiritualist = {
@@ -399,14 +407,14 @@ menp_force_of_will_utopian_spiritualist = {
 	planet_stability_add = 10
 	country_unity_produces_mult = 0.60
 	show_only_custom_tooltip = no
-	custom_tooltip  = force_of_will_utopian_unlock_tt
+	custom_tooltip = force_of_will_utopian_unlock_tt
 }
 
 menp_force_of_will_utopian_pacifist = {
 	icon = "GFX_crisis_icon_utopian_pacifist"
 	planet_stability_add = 40
 	show_only_custom_tooltip = no
-	custom_tooltip  = force_of_will_utopian_unlock_tt
+	custom_tooltip = force_of_will_utopian_unlock_tt
 }
 
 menp_force_of_will_utopian_xenophile = {
@@ -414,7 +422,7 @@ menp_force_of_will_utopian_xenophile = {
 	planet_stability_add = 10
 	country_trade_produces_mult = 0.60
 	show_only_custom_tooltip = no
-	custom_tooltip  = force_of_will_utopian_unlock_tt
+	custom_tooltip = force_of_will_utopian_unlock_tt
 }
 
 menp_force_of_will_unification = {
