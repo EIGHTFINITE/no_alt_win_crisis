@@ -844,8 +844,7 @@ menp_force_of_will_utopian = {
 	swappable_data = {
 		swap_type = {
 			trigger = {
-				exists = ideology
-				ideology = {
+				ideology? = {
 					is_egalitarian = yes
 				}
 			}
@@ -857,8 +856,19 @@ menp_force_of_will_utopian = {
 		}
 		swap_type = {
 			trigger = {
-				exists = ideology
-				ideology = {
+				ideology? = {
+					is_authoritarian = yes
+				}
+			}
+			portrait = "GFX_crisis_icon_utopian_authoritarian"
+			modifier = {
+				planet_stability_add = 10
+				planet_jobs_worker_produces_mult = 0.15
+			}
+		}
+		swap_type = {
+			trigger = {
+				ideology? = {
 					is_materialist = yes
 				}
 			}
@@ -872,8 +882,7 @@ menp_force_of_will_utopian = {
 		}
 		swap_type = {
 			trigger = {
-				exists = ideology
-				ideology = {
+				ideology? = {
 					is_spiritualist = yes
 				}
 			}
@@ -885,8 +894,7 @@ menp_force_of_will_utopian = {
 		}
 		swap_type = {
 			trigger = {
-				exists = ideology
-				ideology = {
+				ideology? = {
 					is_pacifist = yes
 				}
 			}
@@ -897,8 +905,7 @@ menp_force_of_will_utopian = {
 		}
 		swap_type = {
 			trigger = {
-				exists = ideology
-				ideology = {
+				ideology? = {
 					is_xenophile = yes
 				}
 			}
