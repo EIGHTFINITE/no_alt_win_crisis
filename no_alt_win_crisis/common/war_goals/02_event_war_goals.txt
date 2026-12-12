@@ -414,7 +414,6 @@ wg_declared_crisis = {
 	casus_belli = cb_event
 
 	total_war = yes
-	destroy_starbases = yes
 	defeat_nomad_on_all_arkships_lost = yes
 
 	forbidden_peace_offers = {
