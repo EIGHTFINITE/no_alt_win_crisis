@@ -1934,6 +1934,7 @@ wg_hostile_takeover = {
 				is_country_type = default
 				any_owned_planet = {
 					is_colony = yes
+					exists = solar_system
 					root = {
 						NOT = { has_claim = prev.solar_system }
 					}
