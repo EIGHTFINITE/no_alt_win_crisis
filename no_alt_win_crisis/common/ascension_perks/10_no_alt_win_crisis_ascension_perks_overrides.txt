@@ -138,12 +138,6 @@ ap_force_of_will = {
 					is_xenophobe = no
 				}
 			}
-			custom_tooltip = {
-				fail_text = requires_ideology_not_authoritarian
-				ideology = {
-					is_authoritarian = no
-				}
-			}
 		}
 	}
 
