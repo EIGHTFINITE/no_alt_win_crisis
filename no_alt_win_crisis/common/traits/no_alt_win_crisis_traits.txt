@@ -27,6 +27,7 @@ trait_crisis_infernal = {
 
 	custom_tooltip = TRAIT_CRISIS_INFERNAL_EFFECT
 	modifier = {
+		leader_lifespan_add = 10
 		pc_volcanic_habitability = 0.2
 	}
 	triggered_planet_growth_habitability_modifier = {
