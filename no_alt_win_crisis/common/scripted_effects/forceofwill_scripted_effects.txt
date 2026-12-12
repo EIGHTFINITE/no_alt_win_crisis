@@ -155,10 +155,11 @@ generate_ideology_from_faction = {
 	}
 }
 
-# Found an Ideology from one of the empire's fanatic factions, or from its own ethics when it has no fanatic faction
+# Save the fanatic faction to found the Ideology from as event_target:ideology_source_faction
+# No target is saved when the empire must found the Ideology from its own ethics
 # scope = country
-# ETHIC = <ethic key without its ethic_ prefix>, to found an Ideology of that ethic when the empire supports it (optional)
-generate_ideology_from_faction_or_ethic = {
+# ETHIC = <ethic key without its ethic_ prefix>, to prefer an Ideology of that ethic (optional)
+save_ideology_source_faction = {
 	[[ETHIC]
 		random_pop_faction = {
 			limit = {
@@ -166,18 +167,16 @@ generate_ideology_from_faction_or_ethic = {
 				is_$ETHIC$ = yes
 				NOT = { exists = ideology }
 			}
-			generate_ideology_from_faction = yes
-		}
-		if = {
-			limit = {
-				NOT = { exists = ideology }
-				is_fanatic_$ETHIC$ = yes
-			}
-			generate_ideology = { ETHIC = ethic_fanatic_$ETHIC$ }
+			save_event_target_as = ideology_source_faction
 		}
 	]
 	if = {
-		limit = { NOT = { exists = ideology } }
+		limit = {
+			NOT = { exists = event_target:ideology_source_faction }
+			[[ETHIC]
+				is_fanatic_$ETHIC$ = no
+			]
+		}
 		random_pop_faction = {
 			limit = {
 				is_faction_fanatic = yes
@@ -186,20 +185,16 @@ generate_ideology_from_faction_or_ethic = {
 					has_ethic = ethic_gestalt_consciousness
 				}
 			}
-			generate_ideology_from_faction = yes
+			save_event_target_as = ideology_source_faction
 		}
-	}
-	if = {
-		limit = { NOT = { exists = ideology } }
-		generate_ideology = yes
 	}
 }
 
 # scope = country
-generate_ideology_for_empire = {
+save_ideology_source_faction_for_empire = {
 	if = {
 		limit = { is_ai = no }
-		generate_ideology_from_faction_or_ethic = yes
+		save_ideology_source_faction = yes
 	}
 	else_if = {
 		limit = {
@@ -208,22 +203,22 @@ generate_ideology_for_empire = {
 				has_ai_personality = spiritual_seekers
 			}
 		}
-		generate_ideology_from_faction_or_ethic = { ETHIC = spiritualist }
+		save_ideology_source_faction = { ETHIC = spiritualist }
 	}
 	else_if = {
 		limit = { has_ai_personality = honorbound_warriors }
-		generate_ideology_from_faction_or_ethic = { ETHIC = militarist }
+		save_ideology_source_faction = { ETHIC = militarist }
 	}
 	else_if = {
 		limit = { has_ai_personality = democratic_crusaders }
-		generate_ideology_from_faction_or_ethic = { ETHIC = egalitarian }
+		save_ideology_source_faction = { ETHIC = egalitarian }
 	}
 	else_if = {
 		limit = { has_ai_personality = fanatic_befrienders }
-		generate_ideology_from_faction_or_ethic = { ETHIC = xenophile }
+		save_ideology_source_faction = { ETHIC = xenophile }
 	}
 	else = {
-		generate_ideology_from_faction_or_ethic = yes
+		save_ideology_source_faction = yes
 	}
 }
 
@@ -236,6 +231,15 @@ fire_pending_gestalt_ideology_creation = {
 			has_country_flag = gestalt_ideology_creation_pending
 			any_revealed_ideology = {
 				always = yes
+			}
+			NOT = {
+				any_agreement = {
+					target = { is_same_value = prevprev }
+					has_term_value = {
+						term = subject_ideology
+						value = subject_ideological_ban
+					}
+				}
 			}
 		}
 		random_revealed_ideology = {
@@ -372,6 +376,7 @@ stop_abandon_ideology_process = {
 	hidden_effect = {
 		remove_country_flag = abandoning_ideology
 		remove_country_flag = ai_auto_abandoning_ideology
+		remove_country_flag = abandonment_started_by_ultimatum
 
 		every_ideology = {
 			limit = { prev = { has_country_flag = adopting_ideology_from_invitation_@prev } }
@@ -477,6 +482,7 @@ abandon_ideology = {
 			limit = { has_country_flag = abandoning_ideology }
 			remove_modifier = abandoning_ideology
 			remove_country_flag = abandoning_ideology
+			remove_country_flag = abandonment_started_by_ultimatum
 		}
 
 		set_timed_country_flag = {
@@ -522,6 +528,12 @@ abandon_ideology = {
 			prev = {
 				remove_country_flag = post_abandon_should_adopt_ideology_@prev
 				abort_adopt_ideology_special_project = yes
+				if = {
+					limit = { has_country_flag = imposed_ideology_@prev }
+					add_modifier = {
+						modifier = imposed_ideology_not_accomplished
+					}
+				}
 				country_event = {
 					id = forceofwill.1040
 					scopes = { from = prev }
@@ -552,8 +564,61 @@ abort_adopt_ideology_special_project = {
 	remove_country_flag = adopt_ideology_yourself
 }
 
+# This = Federation
+clear_federation_imposed_ideology = {
+	every_member = {
+		limit = {
+			has_country_flag = imposed_ideology_@federation.ideology
+		}
+		remove_modifier = imposed_ideology_not_accomplished
+		remove_country_flag = imposed_ideology_@federation.ideology
+		if = {
+			limit = {
+				has_country_flag = post_abandon_should_adopt_ideology_@federation.ideology
+			}
+			cancel_federation_ideology_ultimatum_abandonment = {
+				IDEOLOGY = federation.ideology
+			}
+		}
+	}
+}
+
+cancel_federation_ideology_ultimatum_abandonment = {
+	remove_country_flag = post_abandon_should_adopt_ideology_@$IDEOLOGY$
+	if = {
+		limit = {
+			has_country_flag = abandoning_ideology
+			has_country_flag = abandonment_started_by_ultimatum
+			NOT = {
+				any_ideology = {
+					prev = { has_country_flag = post_abandon_should_adopt_ideology_@prev }
+				}
+			}
+		}
+		stop_abandon_ideology_process = yes
+	}
+}
+
+# this = country
+send_federation_leader_ideology_ultimatum = {
+	if = {
+		limit = {
+			federation? = {
+				has_federation_law = official_ideology_leader
+				federation_leader = { exists = ideology }
+			}
+		}
+		federation.federation_leader.ideology = { save_event_target_as = ideology_target }
+		send_federation_ideology_ultimatum = yes
+	}
+}
+
 assign_leader_ideology_to_federation = {
 	federation_leader.ideology = { save_event_target_as = ideology_target }
+	if = {
+		limit = { exists = ideology }
+		clear_federation_imposed_ideology = yes
+	}
 	adopt_ideology = event_target:ideology_target
 	every_member = {
 		send_federation_ideology_ultimatum = yes
@@ -563,24 +628,49 @@ assign_leader_ideology_to_federation = {
 send_federation_ideology_ultimatum = {
 	if = {
 		limit = {
-			NOT = { has_ascension_perk = ap_force_of_will }
+			NOR = {
+				has_ascension_perk = ap_force_of_will
+				has_country_flag = federation_ideology_ultimatum_pending_@event_target:ideology_target
+				AND = {
+					has_modifier = imposed_ideology_not_accomplished
+					has_country_flag = imposed_ideology_@event_target:ideology_target
+					NOT = {
+						cannot_adopt_ideology_as_subject = {
+							IDEOLOGY = event_target:ideology_target
+						}
+					}
+				}
+			}
 			OR = {
 				NOT = { exists = ideology }
 				ideology = {
 					NOT = { is_same_value = event_target:ideology_target }
 				}
 			}
-			NAND = {
-				has_country_flag = under_unified_ideology_law
+			if = {
+				limit = {
+					has_country_flag = under_unified_ideology_law
+				}
 				overlord? = {
-					ideology? = {
-						is_same_value = event_target:ideology_target
+					OR = {
+						NOT = { exists = ideology }
+						ideology = {
+							NOT = { is_same_value = event_target:ideology_target }
+						}
 					}
 				}
 			}
 		}
 		if = {
-			limit = { is_at_war = yes }
+			limit = {
+				OR = {
+					is_at_war = yes
+					AND = {
+						exists = ideology
+						has_country_flag = ideology_cannot_abandon_imposed
+					}
+				}
+			}
 			set_country_flag = federation_ideology_ultimatum_delayed
 		}
 		else = {
@@ -1510,6 +1600,8 @@ create_rebels_and_secede_planet = {
 			}
 		}
 	}
+
+	notify_overlord_of_subject_secession = yes
 }
 
 # This: Planet scope
@@ -1590,6 +1682,127 @@ transfer_planet_to_ideological_revolt_supporter = {
 				}
 				set_mia = mia_return_home
 			}
+		}
+	}
+
+	notify_overlord_of_subject_secession = yes
+}
+
+# This: Planet scope, after it seceded from event_target:revolt_country
+notify_overlord_of_subject_secession = {
+	save_event_target_as = seceded_planet
+	owner = {
+		save_event_target_as = seceded_to_empire
+	}
+
+	event_target:revolt_country = {
+		overlord? = {
+			if = {
+				limit = {
+					OR = {
+						NOT = {
+							exists = event_target:new_owner_empire
+						}
+						NOT = {
+							is_same_value = event_target:new_owner_empire
+						}
+					}
+				}
+				establish_communications_no_message = event_target:seceded_to_empire
+				if = {
+					limit = {
+						event_target:revolt_country = {
+							num_owned_colonies = 0
+						}
+					}
+					if = {
+						limit = {
+							NOT = {
+								exists = event_target:new_owner_empire
+							}
+							event_target:seceded_to_empire = {
+								is_subject = no
+							}
+						}
+						event_target:seceded_to_empire = {
+							if = {
+								limit = {
+									OR = {
+										is_nomadic = yes
+										prev = {
+											is_nomadic = yes
+										}
+									}
+								}
+								set_subject_of = {
+									who = prev
+									preset = preset_nomad_tributary
+								}
+							}
+							else_if = {
+								limit = {
+									prev = {
+										is_megacorp = yes
+									}
+								}
+								set_subject_of = {
+									who = prev
+									preset = preset_subsidiary
+								}
+							}
+							else = {
+								set_subject_of = {
+									who = prev
+									preset = preset_vassal
+								}
+							}
+						}
+					}
+					if = {
+						limit = {
+							has_subject = event_target:seceded_to_empire
+						}
+						create_subject_revolt_message = {
+							TYPE = REPLACED
+						}
+					}
+					else = {
+						create_subject_revolt_message = {
+							TYPE = COLLAPSE
+						}
+					}
+				}
+				else = {
+					create_subject_revolt_message = {
+						TYPE = SECESSION
+					}
+				}
+			}
+		}
+	}
+}
+
+# This: the overlord of event_target:revolt_country
+create_subject_revolt_message = {
+	create_message = {
+		type = MESSAGE_SUBJECT_REVOLT_$TYPE$
+		localization = MESSAGE_SUBJECT_REVOLT_$TYPE$_DESC
+		days = 30
+		target = event_target:seceded_planet
+		variable = {
+			type = name
+			localization = SUBJECT
+			scope = event_target:revolt_country
+		}
+		variable = {
+			type = name
+			localization = PLANET
+			scope = event_target:seceded_planet
+		}
+		variable = {
+			type = name
+			localization = NEW_OWNER
+			scope = event_target:seceded_to_empire
 		}
 	}
 }
@@ -2055,6 +2268,124 @@ lost_makers_create_event_chain = {
 	}
 }
 
+lost_makers_relocate_precursor_system_effect = {
+	if = {
+		limit = {
+			root.solar_system = { has_star_flag = lost_makers_precursor_system }
+			root.owner = { has_country_flag = precursor_system_spawned@root.solar_system }
+		}
+		root.solar_system = {
+			remove_star_flag = lost_makers_precursor_system
+		}
+		root.owner = { remove_country_flag = precursor_system_spawned@root.solar_system }
+	}
+	save_event_target_as = selected_precursor_system
+	set_star_flag = lost_makers_precursor_system
+	set_star_flag = precursor_$PRECURSOR$
+	root.owner = {
+		set_visited = prev
+		set_country_flag = precursor_system_spawned@prev
+		remove_country_flag = lost_makers_precursor_wormhole
+		remove_point_of_interest = precursor_system.1
+		remove_point_of_interest = precursor_system.2
+		end_event_chain = pre_chain_lost_makers
+		begin_event_chain = {
+			event_chain = pre_chain_lost_makers
+			target = this
+		}
+		create_point_of_interest = {
+			id = precursor_system.1
+			name = "precursor_system_1_poi"
+			desc = "precursor_system_1_poi_desc"
+			location = prev
+			event_chain = pre_chain_lost_makers
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_owner = no
+					is_surveyed = { who = root.owner status = yes }
+				}
+				owner? = { is_same_value = root.owner }
+			}
+		}
+		random_ship_in_system = {
+			limit = {
+				owner? = { is_same_value = root.owner }
+			}
+			ship_event = { id = forceofwill.3049 }
+		}
+	}
+}
+
+lost_makers_precursor_intro_fallback_effect = {
+	if = {
+		limit = {
+			owner = { has_country_flag = lost_makers_precursor_$PRECURSOR$_selected }
+			solar_system = { has_star_flag = precursor_$PRECURSOR$ }
+		}
+		solar_system = {
+			# if no planets are valid, select another system w/ valid planet
+			if = {
+				limit = {
+					NOT = {
+						any_system_planet = {
+							is_valid_$PLANET$_intro_planet = yes
+						}
+					}
+				}
+				closest_system = {
+					limit = {
+						OR = {
+							has_owner = no
+							owner? = { is_same_value = root.owner }
+						}
+						is_system_valid_for_lost_makers_fallback = yes
+						any_system_planet = {
+							is_valid_$PLANET$_intro_planet = yes
+						}
+						has_access_fleet = root.owner
+					}
+					min_steps = 1
+					lost_makers_relocate_precursor_system_effect = {
+						PRECURSOR = $PRECURSOR$
+					}
+				}
+				if = {
+					limit = {
+						NOT = { exists = event_target:selected_precursor_system }
+					}
+					closest_system = {
+						limit = {
+							is_system_valid_for_lost_makers_fallback = yes
+							any_system_planet = {
+								is_valid_$PLANET$_intro_planet = yes
+							}
+						}
+						min_steps = 1
+						lost_makers_relocate_precursor_system_effect = {
+							PRECURSOR = $PRECURSOR$
+						}
+					}
+				}
+			}
+			else = {
+				random_system_planet = {
+					limit = { is_valid_$PLANET$_intro_planet = yes }
+					root = {
+						ship_event = {
+							id = $EVENT$
+							scopes = { from = prev }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 lost_makers_find_precursor_artifact_effect = {
 	change_variable = {
 		which = lost_makers_artifact_counter
@@ -2182,6 +2513,22 @@ lost_makers_restore_directive_effect = {
 # Replaces the Redundant Module trait with a Restored Module trait across the scoped country
 # RESTORED_TRAIT = the restored module trait to add
 lost_makers_restore_module_effect = {
+	if = {
+		limit = {
+			owner_main_species = {
+				has_trait = trait_redundant_module
+			}
+		}
+		modify_species = {
+			species = owner_main_species
+			remove_trait = trait_redundant_module
+			add_trait = $RESTORED_TRAIT$
+		}
+		change_dominant_species = {
+			species = last_created_species
+			change_all = yes
+		}
+	}
 	every_owned_pop_group = {
 		limit = { pop_group_has_trait = trait_redundant_module }
 		prev = {
@@ -2787,34 +3134,100 @@ destroy_percentage_of_ships = {
 		variable = ships_to_destroy
 		value = value:get_percentage_ships_to_destroy|VARIABLE|total_amount_ships|PERCENTAGE|$PERCENTAGE$|
 	}
-	while = {
-		count = ships_to_destroy
-		random_controlled_ship = {
-			limit = { is_ship_affected_by_disarmament = yes }
-			controller = {
-				add_monthly_resource_mult = {
-					resource = unity
-					value = @tier1unityreward
-					min = @tier1unitymin
-					max = @tier1unitymax
-
-					mult = prev.trigger:ship_size_multiplier
-				}
-				add_monthly_resource_mult = {
-					resource = consumer_goods
-					value = @tier1materialreward
-					min = @tier1materialmin
-					max = @tier1materialmax
-
-					mult = prev.trigger:ship_size_multiplier
-				}
-			}
-			delete_ship = {
-				target = this
-				kill_leader = no
+	
+	if = {
+		limit = {
+			check_variable = {
+				which = ships_to_destroy
+				value > 0
 			}
 		}
+
+		set_variable = {
+			variable = disarmament_unity_reward
+			value = 0
+		}
+		set_variable = {
+			variable = disarmament_consumer_goods_reward
+			value = 0
+		}
+
+		while = {
+			count = ships_to_destroy
+			random_controlled_ship = {
+				limit = { is_ship_affected_by_disarmament = yes }
+				controller = {
+					export_monthly_resource_to_variable = {
+						RESOURCE = unity
+						VALUE = @tier1unityreward
+						MIN = @tier1unitymin
+						MAX = @tier1unitymax
+						MULT = prev.trigger:ship_size_multiplier
+					}
+					export_monthly_resource_to_variable = {
+						RESOURCE = consumer_goods
+						VALUE = @tier1materialreward
+						MIN = @tier1materialmin
+						MAX = @tier1materialmax
+						MULT = prev.trigger:ship_size_multiplier
+					}
+
+					add_resource = {
+						unity = 1
+						mult = unity_produce
+					}
+					add_resource = {
+						consumer_goods = 1
+						mult = consumer_goods_produce
+					}
+
+					add_variable = {
+						which = disarmament_unity_reward
+						value = unity_produce
+					}
+					add_variable = {
+						which = disarmament_consumer_goods_reward
+						value = consumer_goods_produce
+					}
+
+					clear_variable = unity_produce
+					clear_variable = consumer_goods_produce
+				}
+				delete_ship = {
+					target = this
+					kill_leader = no
+				}
+			}
+		}
+
+		create_message = {
+			type = MESSAGE_DISARMAMENT_SHIPS_DESTROYED
+			localization = MESSAGE_DISARMAMENT_SHIPS_DESTROYED_DESC
+			days = 30
+			variable = {
+				type = variable
+				varname = ships_to_destroy
+				localization = SHIPS
+				scope = this
+			}
+			variable = {
+				type = variable
+				varname = disarmament_unity_reward
+				localization = UNITY_REWARD
+				scope = this
+			}
+			variable = {
+				type = variable
+				varname = disarmament_consumer_goods_reward
+				localization = CONSUMER_GOODS_REWARD
+				scope = this
+			}
+		}
+
+		clear_variable = disarmament_unity_reward
+		clear_variable = disarmament_consumer_goods_reward
 	}
+
 	clear_variable = total_amount_ships
 	clear_variable = ships_to_destroy
 }
@@ -3559,5 +3972,82 @@ switch_from_ideological_agenda = {
 			has_agenda_selected = $AGENDA$_forceofwill
 		}
 		switch_council_agenda = $AGENDA$
+	}
+}
+
+# scope = colony, fromfrom = pop group that just gained local_pop_amount pops
+spirit_cultivation_nerve_staple_new_pops = {
+	set_variable = {
+		which = local_nerve_staple_amount
+		value = local_pop_amount
+	}
+	multiply_variable = {
+		which = local_nerve_staple_amount
+		value = @spirit_cultivation_nerve_staple_share
+	}
+	floor_variable = local_nerve_staple_amount
+	if = {
+		limit = {
+			check_variable = {
+				which = local_nerve_staple_amount
+				value > 0
+			}
+		}
+		fromfrom = {
+			save_event_target_as = nerve_staple_source_group
+			if = {
+				limit = {
+					is_robotic_species = yes
+				}
+				modify_species = {
+					species = species
+					add_trait = trait_robot_suppressed
+					remove_trait = trait_robot_inquisitative_axioms
+					remove_trait = trait_robot_learning_algorithms
+					remove_trait = trait_robot_logic_engines
+					remove_trait = trait_robot_enhanced_memory
+					inherit_parent_rights = yes
+					change_scoped_species = no
+					effect = {
+						save_event_target_as = nerve_stapled_species
+					}
+				}
+			}
+			else = {
+				modify_species = {
+					species = species
+					add_trait = trait_nerve_stapled
+					remove_trait = trait_intelligent
+					remove_trait = trait_erudite
+					remove_trait = trait_natural_engineers
+					remove_trait = trait_natural_physicists
+					remove_trait = trait_natural_sociologists
+					remove_trait = trait_talented
+					remove_trait = trait_enigmatic_intelligence
+					remove_trait = trait_chromalogs
+					remove_trait = trait_camouflage
+					remove_trait = trait_invasive
+					inherit_parent_rights = yes
+					change_scoped_species = no
+					effect = {
+						save_event_target_as = nerve_stapled_species
+					}
+				}
+			}
+		}
+		create_pop_group = {
+			pop_group = event_target:nerve_staple_source_group
+			species = event_target:nerve_stapled_species
+			size = 0
+			category = civilian
+			effect = {
+				transfer_pop_amount = {
+					source = event_target:nerve_staple_source_group
+					target = this
+					amount = root.local_nerve_staple_amount
+					growth_category = "GROWTH_CAT_SPECIES_MOD"
+				}
+			}
+		}
 	}
 }
